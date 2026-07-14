@@ -1,0 +1,721 @@
+--[[
+    ═══════════════════════════════════════════════════════════════════════════
+    MM2 FAKE TRADE SCAM SCRIPT v2.0
+    ────────────────────────────────────────────────────────────────────────────
+    ТОЛЬКО: ItemType = "Knife" или "Gun"
+    ТОЛЬКО: Rarity = "Godly" или "Ancient"
+    БЕЗ Chroma, без Misc, без обычных редкостей
+    ═══════════════════════════════════════════════════════════════════════════
+]]
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
+
+local Player = Players.LocalPlayer
+local PlayerGui = Player:WaitForChild("PlayerGui")
+
+-- ═══════════════════════════════════════════════════════════════════════════
+-- БАЗА ДАННЫХ (ТОЛЬКО GODLY И ANCIENT, ТОЛЬКО KNIFE И GUN)
+-- ═══════════════════════════════════════════════════════════════════════════
+
+local Items = {
+    -- ═══ GODLY KNIVES ═══
+    {name = "Deathshard", image = "rbxassetid://3175017717", rarity = "Godly", type = "Knife", id = 196750305},
+    {name = "Fang", image = "rbxassetid://3187397768", rarity = "Godly", type = "Knife", id = 198442811},
+    {name = "Heat", image = "rbxassetid://3187444758", rarity = "Godly", type = "Knife", id = 201238541},
+    {name = "Saw", image = "rbxassetid://3187397991", rarity = "Godly", type = "Knife", id = 235381341},
+    {name = "Slasher", image = "rbxassetid://3187398274", rarity = "Godly", type = "Knife", id = 315506122},
+    {name = "Candy", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=332021011", rarity = "Godly", type = "Knife", id = 332021011},
+    {name = "Chill", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=332022166", rarity = "Godly", type = "Knife", id = 332022166},
+    {name = "Handsaw", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=332042435", rarity = "Godly", type = "Knife", id = 473572138},
+    {name = "Xmas", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=332077449", rarity = "Godly", type = "Knife", id = 473572568},
+    {name = "Clockwork", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=360609441", rarity = "Godly", type = "Knife", id = 473570519},
+    {name = "Tides", image = "rbxassetid://3187398809", rarity = "Godly", type = "Knife", id = 473569625},
+    {name = "Pixel", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=365347166", rarity = "Godly", type = "Knife", id = 473573054},
+    {name = "Virtual", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=386276987", rarity = "Godly", type = "Knife", id = 386276987},
+    {name = "Old Glory", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=446047742", rarity = "Godly", type = "Knife", id = 473570051},
+    {name = "Nightblade", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=475478854", rarity = "Godly", type = "Knife", id = 475478854},
+    {name = "Hallow's Edge", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=531878205", rarity = "Godly", type = "Knife", id = 531878205},
+    {name = "Hallow's Blade", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=1132775323", rarity = "Godly", type = "Knife", id = 1132775323},
+    {name = "Eternal", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=538706317", rarity = "Godly", type = "Knife", id = 619605312},
+    {name = "Ice Dragon", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=585846454", rarity = "Godly", type = "Knife", id = 585872642},
+    {name = "Flames", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=585873746", rarity = "Godly", type = "Knife", id = 585873746},
+    {name = "Pumpking", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=1133082421", rarity = "Godly", type = "Knife", id = 1138143590},
+    {name = "BattleAxe", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=1133237368", rarity = "Godly", type = "Knife", id = 1133237368},
+    {name = "Winter's Edge", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=1268708987", rarity = "Godly", type = "Knife", id = 1268708987},
+    {name = "Ice Shard", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=1268710824", rarity = "Godly", type = "Knife", id = 1268710824},
+    {name = "Snowflake", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=1268932977", rarity = "Godly", type = "Knife", id = 1268932977},
+    {name = "Frostsaber", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=1268934541", rarity = "Godly", type = "Knife", id = 1269580035},
+    {name = "Boneblade", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2513505477", rarity = "Godly", type = "Knife", id = 2513505477},
+    {name = "BattleAxe II", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2513535503", rarity = "Godly", type = "Knife", id = 2513535503},
+    {name = "Eternal II", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2545253030", rarity = "Godly", type = "Knife", id = 2545253030},
+    {name = "Gingerblade", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2669336659", rarity = "Godly", type = "Knife", id = 2669336659},
+    {name = "Gemstone", image = "rbxassetid://3183657748", rarity = "Godly", type = "Knife", id = 3183598040},
+    {name = "Seer", image = "rbxassetid://3184139765", rarity = "Godly", type = "Knife", id = 198441783},
+    {name = "Red Seer", image = "rbxassetid://3184139367", rarity = "Godly", type = "Knife", id = 3184122829},
+    {name = "Orange Seer", image = "rbxassetid://3184139504", rarity = "Godly", type = "Knife", id = 3184124504},
+    {name = "Yellow Seer", image = "rbxassetid://3184139648", rarity = "Godly", type = "Knife", id = 3184124768},
+    {name = "Blue Seer", image = "rbxassetid://3184139996", rarity = "Godly", type = "Knife", id = 3184125087},
+    {name = "Purple Seer", image = "rbxassetid://3184140119", rarity = "Godly", type = "Knife", id = 3184125244},
+    {name = "Eternal III", image = "rbxassetid://3281170430", rarity = "Godly", type = "Knife", id = 3279011390},
+    {name = "Eternal IV", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4999958740", rarity = "Godly", type = "Knife", id = 4999958740},
+    {name = "Ghostblade", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4217586790", rarity = "Godly", type = "Knife", id = 4221789003},
+    {name = "Eternalcane", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4488391411", rarity = "Godly", type = "Knife", id = 4488391411},
+    {name = "Frostbite", image = "http://www.roblox.com/asset/?id=4528373246", rarity = "Godly", type = "Knife", id = 4528484880},
+    {name = "Bioblade", image = "http://www.roblox.com/asset/?id=4751540097", rarity = "Godly", type = "Knife", id = 4751539262},
+    {name = "Prismatic", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=5360359935", rarity = "Godly", type = "Knife", id = 5360359935},
+    {name = "Vampire's Edge", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=5873256998", rarity = "Godly", type = "Knife", id = 5873256998},
+    {name = "Peppermint", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=6076067750", rarity = "Godly", type = "Knife", id = 6085035357},
+    {name = "Cookieblade", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=6121574620", rarity = "Godly", type = "Knife", id = 6125733703},
+    {name = "Heartblade", image = "http://www.roblox.com/asset/?id=6413214382", rarity = "Godly", type = "Knife", id = 6413145922},
+    {name = "Eggblade", image = "http://www.roblox.com/asset/?id=6607512359", rarity = "Godly", type = "Knife", id = 6607277825},
+    {name = "Nebula", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=6598123521", rarity = "Godly", type = "Knife", id = 6598123521},
+    {name = "Candleflame", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=7805833970", rarity = "Godly", type = "Knife", id = 7805833970},
+    {name = "Swirly Blade", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=8304805693", rarity = "Godly", type = "Knife", id = 8304805693},
+    {name = "Iceflake", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=8304818186", rarity = "Godly", type = "Knife", id = 8304818186},
+    {name = "Phantom", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11229732037", rarity = "Godly", type = "Knife", id = 11229732037},
+    {name = "Bat", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11229814357", rarity = "Godly", type = "Knife", id = 11229814357},
+    {name = "Elderwood Blade", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11254879631", rarity = "Godly", type = "Knife", id = 11262771067},
+    {name = "Cookiecane", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11855306927", rarity = "Godly", type = "Knife", id = 11855306927},
+    {name = "Sakura", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=12339366064", rarity = "Godly", type = "Knife", id = 12339366064},
+    {name = "Rainbow", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=12966184630", rarity = "Godly", type = "Knife", id = 12966184630},
+    {name = "Waves", image = "rbxassetid://13933066522", rarity = "Godly", type = "Knife", id = 13945892398},
+    {name = "Darksword", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15080267070", rarity = "Godly", type = "Knife", id = 15080267070},
+    {name = "Turkey", image = "rbxassetid://15413162319", rarity = "Godly", type = "Knife", id = 15413149176},
+    {name = "Evergreen", image = "rbxassetid://15694357137", rarity = "Godly", type = "Knife", id = 15667157715},
+    {name = "Flowerwood", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=16963860501", rarity = "Godly", type = "Knife", id = 16963860501},
+    {name = "Pearl", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=18322621319", rarity = "Godly", type = "Knife", id = 18322621319},
+    {name = "Spirit", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=107190526940939", rarity = "Godly", type = "Knife", id = 107190526940939},
+    {name = "Australis", image = "rbxthumb://type=Asset&w=150&h=150&id=101343256002049", rarity = "Godly", type = "Knife", id = 101343256002049},
+    {name = "Bloom", image = "rbxassetid://132419834610569", rarity = "Godly", type = "Knife", id = 128553215441980},
+    {name = "Sunset", image = "rbxthumb://type=Asset&w=150&h=150&id=103526268515240", rarity = "Godly", type = "Knife", id = 103526268515240},
+    {name = "Xenoknife", image = "rbxthumb://type=Asset&w=150&h=150&id=115021756767182", rarity = "Godly", type = "Knife", id = 100576599313371},
+    {name = "Alienbeam", image = "rbxthumb://type=Asset&w=150&h=150&id=77607127867154", rarity = "Godly", type = "Knife", id = 77607127867154},
+    {name = "Snow Dagger", image = "rbxthumb://type=Asset&w=150&h=150&id=95328449981238", rarity = "Godly", type = "Knife", id = 95328449981238},
+    {name = "Snowstorm", image = "rbxthumb://type=Asset&w=150&h=150&id=70973050894155", rarity = "Godly", type = "Knife", id = 70973050894155},
+    {name = "Ornament", image = "rbxthumb://type=Asset&w=150&h=150&id=111092946728824", rarity = "Godly", type = "Knife", id = 111092946728824},
+    {name = "Heart Wand", image = "rbxthumb://type=Asset&w=150&h=150&id=118334707962654", rarity = "Godly", type = "Knife", id = 118334707962654},
+    {name = "Sweet", image = "rbxthumb://type=Asset&w=150&h=150&id=126937716954396", rarity = "Godly", type = "Knife", id = 126937716954396},
+    -- ═══ ANCIENT KNIVES ═══
+    {name = "Batwing", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=375690925", rarity = "Ancient", type = "Knife", id = 2511791893},
+    {name = "Nik's Scythe", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2533350813", rarity = "Ancient", type = "Knife", id = 2533351841},
+    {name = "Icewing", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2669997196", rarity = "Ancient", type = "Knife", id = 3183085102},
+    {name = "Elderwood Scythe", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4468593654", rarity = "Ancient", type = "Knife", id = 4211148191},
+    {name = "Logchopper", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4528268775", rarity = "Ancient", type = "Knife", id = 4535644282},
+    {name = "Hallowscythe", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=5877016863", rarity = "Ancient", type = "Knife", id = 5877016863},
+    {name = "Icebreaker", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=6121572723", rarity = "Ancient", type = "Knife", id = 6125729383},
+    {name = "Swirly Axe", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=8304801000", rarity = "Ancient", type = "Knife", id = 8304801000},
+    {name = "Traveler's Axe", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15070870271", rarity = "Ancient", type = "Knife", id = 15070870271},
+    {name = "Vampire's Axe", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=130837676383567", rarity = "Ancient", type = "Knife", id = 130837676383567},
+    {name = "Celestial", image = "rbxthumb://type=Asset&w=150&h=150&id=136673966529736", rarity = "Ancient", type = "Knife", id = 136673966529736},
+    -- ═══ GODLY GUNS ═══
+    {name = "Luger", image = "rbxassetid://3187399148", rarity = "Godly", type = "Gun", id = 198042673},
+    {name = "Shark", image = "rbxassetid://3187421705", rarity = "Godly", type = "Gun", id = 203858533},
+    {name = "Laser", image = "rbxassetid://3187422496", rarity = "Godly", type = "Gun", id = 238546983},
+    {name = "Red Luger", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=332044583", rarity = "Godly", type = "Gun", id = 332044583},
+    {name = "Green Luger", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=332044679", rarity = "Godly", type = "Gun", id = 332044679},
+    {name = "Sugar", image = "rbxassetid://3215356000", rarity = "Godly", type = "Gun", id = 332848695},
+    {name = "Blaster", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=386277381", rarity = "Godly", type = "Gun", id = 386277381},
+    {name = "Amerilaser", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=446050753", rarity = "Godly", type = "Gun", id = 446050753},
+    {name = "Ginger Luger", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=2674983099", rarity = "Godly", type = "Gun", id = 2674983099},
+    {name = "Minty", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4528291487", rarity = "Godly", type = "Gun", id = 4535408229},
+    {name = "Lugercane", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=4535482609", rarity = "Godly", type = "Gun", id = 4535482609},
+    {name = "Lightbringer", image = "http://www.roblox.com/asset/?id=4751387063", rarity = "Godly", type = "Gun", id = 4749070432},
+    {name = "Darkbringer", image = "http://www.roblox.com/asset/?id=4751387674", rarity = "Godly", type = "Gun", id = 4749071819},
+    {name = "Hallowgun", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=5877089721", rarity = "Godly", type = "Gun", id = 5878721461},
+    {name = "Iceblaster", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=6121579464", rarity = "Godly", type = "Gun", id = 6125814417},
+    {name = "Jinglegun", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=6121678262", rarity = "Godly", type = "Gun", id = 6125742758},
+    {name = "Swirly Gun", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=8305002569", rarity = "Godly", type = "Gun", id = 8305264097},
+    {name = "Icebeam", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=8305000161", rarity = "Godly", type = "Gun", id = 8311005531},
+    {name = "Spectre", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11229779932", rarity = "Godly", type = "Gun", id = 11229779932},
+    {name = "Makeshift", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11229837140", rarity = "Godly", type = "Gun", id = 11229837140},
+    {name = "Gingermint", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11872179646", rarity = "Godly", type = "Gun", id = 11872179646},
+    {name = "Blossom", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=12339377105", rarity = "Godly", type = "Gun", id = 12339377105},
+    {name = "Rainbow Gun", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=12966354606", rarity = "Godly", type = "Gun", id = 12966354606},
+    {name = "Ocean", image = "rbxassetid://13933165014", rarity = "Godly", type = "Gun", id = 13945898892},
+    {name = "Traveler's Gun", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15091442039", rarity = "Godly", type = "Gun", id = 15091442039},
+    {name = "Darkshot", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15080280688", rarity = "Godly", type = "Gun", id = 15080280688},
+    {name = "Evergun", image = "rbxassetid://15694357721", rarity = "Godly", type = "Gun", id = 15682703596},
+    {name = "Flowerwood Gun", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=16963894455", rarity = "Godly", type = "Gun", id = 16963894455},
+    {name = "Watergun", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=18351388416", rarity = "Godly", type = "Gun", id = 18351388416},
+    {name = "Soul", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=75233248021696", rarity = "Godly", type = "Gun", id = 75233248021696},
+    {name = "Vampire's Gun", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=90274872705656", rarity = "Godly", type = "Gun", id = 90274872705656},
+    {name = "Constellation", image = "rbxthumb://type=Asset&w=150&h=150&id=114197436469014", rarity = "Godly", type = "Gun", id = 114197436469014},
+    {name = "Borealis", image = "rbxthumb://type=Asset&w=150&h=150&id=108635848059846", rarity = "Godly", type = "Gun", id = 108635848059846},
+    {name = "Bauble", image = "rbxthumb://type=Asset&w=150&h=150&id=84481559639371", rarity = "Godly", type = "Gun", id = 84481559639371},
+    {name = "Flora", image = "rbxassetid://139276091458016", rarity = "Godly", type = "Gun", id = 138204709945147},
+    {name = "Sunrise", image = "rbxthumb://type=Asset&w=150&h=150&id=129480661108374", rarity = "Godly", type = "Gun", id = 129480661108374},
+    {name = "Xenoshot", image = "rbxthumb://type=Asset&w=150&h=150&id=96859273002742", rarity = "Godly", type = "Gun", id = 79722325448464},
+    {name = "Raygun", image = "rbxthumb://type=Asset&w=150&h=150&id=139431943195380", rarity = "Godly", type = "Gun", id = 139431943195380},
+    {name = "Snowcannon", image = "rbxthumb://type=Asset&w=150&h=150&id=129186939023729", rarity = "Godly", type = "Gun", id = 129186939023729},
+    {name = "Blizzard", image = "rbxthumb://type=Asset&w=150&h=150&id=88928894807422", rarity = "Godly", type = "Gun", id = 88928894807422},
+    {name = "Treat", image = "rbxthumb://type=Asset&w=150&h=150&id=131626924640663", rarity = "Godly", type = "Gun", id = 131626924640663},
+    -- ═══ ANCIENT GUNS ═══
+    {name = "Harvester", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=7800847534", rarity = "Ancient", type = "Gun", id = 7800847534},
+    {name = "Icepiercer", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=11874071041", rarity = "Ancient", type = "Gun", id = 11874071041},
+    {name = "Gingerscope", image = "http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=250&height=250&assetId=15666596216", rarity = "Ancient", type = "Gun", id = 15666469505},
+}
+
+-- ═══════════════════════════════════════════════════════════════════════════
+-- СОЗДАНИЕ GUI
+-- ═══════════════════════════════════════════════════════════════════════════
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "FakeTradeGUI"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ScreenGui.Parent = PlayerGui
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Size = UDim2.new(0.92, 0, 0.88, 0)
+MainFrame.Position = UDim2.new(0.04, 0, 0.06, 0)
+MainFrame.BackgroundColor3 = Color3.fromRGB(8, 12, 28)
+MainFrame.BackgroundTransparency = 0.1
+MainFrame.BorderSizePixel = 0
+MainFrame.ClipsDescendants = true
+MainFrame.Parent = ScreenGui
+
+local MainCorner = Instance.new("UICorner")
+MainCorner.CornerRadius = UDim.new(0, 14)
+MainCorner.Parent = MainFrame
+
+local Border = Instance.new("Frame")
+Border.Size = UDim2.new(1, 0, 1, 0)
+Border.BackgroundTransparency = 1
+Border.BorderSizePixel = 2
+Border.BorderColor3 = Color3.fromRGB(60, 100, 200)
+Border.Parent = MainFrame
+local BorderCorner = Instance.new("UICorner")
+BorderCorner.CornerRadius = UDim.new(0, 14)
+BorderCorner.Parent = Border
+
+-- Top bar
+local TopBar = Instance.new("Frame")
+TopBar.Name = "TopBar"
+TopBar.Size = UDim2.new(1, 0, 0.07, 0)
+TopBar.BackgroundColor3 = Color3.fromRGB(20, 30, 70)
+TopBar.BackgroundTransparency = 0.3
+TopBar.Parent = MainFrame
+local TopCorner = Instance.new("UICorner")
+TopCorner.CornerRadius = UDim.new(0, 14)
+TopCorner.Parent = TopBar
+
+local Title = Instance.new("TextLabel")
+Title.Name = "Title"
+Title.Size = UDim2.new(0.5, 0, 1, 0)
+Title.Position = UDim2.new(0.03, 0, 0, 0)
+Title.BackgroundTransparency = 1
+Title.Text = "✦ FAKE TRADE ✦"
+Title.TextColor3 = Color3.fromRGB(120, 180, 255)
+Title.TextScaled = true
+Title.Font = Enum.Font.GothamBold
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.Parent = TopBar
+
+local SubTitle = Instance.new("TextLabel")
+SubTitle.Size = UDim2.new(0.3, 0, 1, 0)
+SubTitle.Position = UDim2.new(0.35, 0, 0, 0)
+SubTitle.BackgroundTransparency = 1
+SubTitle.Text = "Select fake items to add"
+SubTitle.TextColor3 = Color3.fromRGB(150, 180, 210)
+SubTitle.TextScaled = true
+SubTitle.Font = Enum.Font.Gotham
+SubTitle.TextXAlignment = Enum.TextXAlignment.Left
+SubTitle.Parent = TopBar
+
+local CloseBtn = Instance.new("TextButton")
+CloseBtn.Name = "CloseBtn"
+CloseBtn.Size = UDim2.new(0.06, 0, 0.7, 0)
+CloseBtn.Position = UDim2.new(0.93, 0, 0.15, 0)
+CloseBtn.BackgroundColor3 = Color3.fromRGB(180, 40, 40)
+CloseBtn.BackgroundTransparency = 0.2
+CloseBtn.Text = "✕"
+CloseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseBtn.TextScaled = true
+CloseBtn.Font = Enum.Font.GothamBold
+CloseBtn.Parent = TopBar
+local CloseCorner = Instance.new("UICorner")
+CloseCorner.CornerRadius = UDim.new(0, 6)
+CloseCorner.Parent = CloseBtn
+
+-- Search
+local SearchBar = Instance.new("Frame")
+SearchBar.Name = "SearchBar"
+SearchBar.Size = UDim2.new(0.3, 0, 0.06, 0)
+SearchBar.Position = UDim2.new(0.02, 0, 0.09, 0)
+SearchBar.BackgroundColor3 = Color3.fromRGB(25, 40, 90)
+SearchBar.BackgroundTransparency = 0.2
+SearchBar.BorderSizePixel = 0
+SearchBar.Parent = MainFrame
+local SearchCorner = Instance.new("UICorner")
+SearchCorner.CornerRadius = UDim.new(0, 8)
+SearchCorner.Parent = SearchBar
+
+local SearchBox = Instance.new("TextBox")
+SearchBox.Name = "SearchBox"
+SearchBox.Size = UDim2.new(1, -12, 1, 0)
+SearchBox.Position = UDim2.new(0.03, 0, 0, 0)
+SearchBox.BackgroundTransparency = 1
+SearchBox.PlaceholderText = "🔍 Search item..."
+SearchBox.PlaceholderColor3 = Color3.fromRGB(130, 160, 200)
+SearchBox.Text = ""
+SearchBox.TextColor3 = Color3.fromRGB(220, 235, 255)
+SearchBox.TextScaled = true
+SearchBox.Font = Enum.Font.Gotham
+SearchBox.Parent = SearchBar
+
+-- Category filter
+local FilterFrame = Instance.new("Frame")
+FilterFrame.Name = "FilterFrame"
+FilterFrame.Size = UDim2.new(0.25, 0, 0.06, 0)
+FilterFrame.Position = UDim2.new(0.33, 0, 0.09, 0)
+FilterFrame.BackgroundTransparency = 1
+FilterFrame.Parent = MainFrame
+
+local FilterLayout = Instance.new("UIListLayout")
+FilterLayout.FillDirection = Enum.FillDirection.Horizontal
+FilterLayout.SortOrder = Enum.SortOrder.LayoutOrder
+FilterLayout.Padding = UDim.new(0, 6)
+FilterLayout.Parent = FilterFrame
+
+local Filters = {"All", "Knife", "Gun", "Godly", "Ancient"}
+local FilterButtons = {}
+
+for i, f in ipairs(Filters) do
+    local btn = Instance.new("TextButton")
+    btn.Name = f.."Filter"
+    btn.Size = UDim2.new(0, 70, 1, 0)
+    btn.BackgroundColor3 = i == 1 and Color3.fromRGB(50, 80, 200) or Color3.fromRGB(30, 50, 120)
+    btn.BackgroundTransparency = 0.2
+    btn.Text = f
+    btn.TextColor3 = Color3.fromRGB(200, 220, 255)
+    btn.TextScaled = true
+    btn.Font = Enum.Font.Gotham
+    btn.Parent = FilterFrame
+    local bCorner = Instance.new("UICorner")
+    bCorner.CornerRadius = UDim.new(0, 6)
+    bCorner.Parent = btn
+    FilterButtons[f] = btn
+end
+
+-- Items grid
+local ItemGrid = Instance.new("ScrollingFrame")
+ItemGrid.Name = "ItemGrid"
+ItemGrid.Size = UDim2.new(0.68, 0, 0.78, 0)
+ItemGrid.Position = UDim2.new(0.02, 0, 0.17, 0)
+ItemGrid.BackgroundColor3 = Color3.fromRGB(10, 15, 35)
+ItemGrid.BackgroundTransparency = 0.3
+ItemGrid.BorderSizePixel = 0
+ItemGrid.ScrollBarThickness = 6
+ItemGrid.ScrollBarImageColor3 = Color3.fromRGB(80, 130, 255)
+ItemGrid.CanvasSize = UDim2.new(0, 0, 0, 0)
+ItemGrid.Parent = MainFrame
+local GridCorner = Instance.new("UICorner")
+GridCorner.CornerRadius = UDim.new(0, 10)
+GridCorner.Parent = ItemGrid
+
+local GridLayout = Instance.new("UIGridLayout")
+GridLayout.Name = "GridLayout"
+GridLayout.CellSize = UDim2.new(0, 110, 0, 130)
+GridLayout.CellPadding = UDim2.new(0, 8, 0, 8)
+GridLayout.SortOrder = Enum.SortOrder.LayoutOrder
+GridLayout.Parent = ItemGrid
+
+-- Selected items
+local SelectedFrame = Instance.new("Frame")
+SelectedFrame.Name = "SelectedFrame"
+SelectedFrame.Size = UDim2.new(0.28, 0, 0.78, 0)
+SelectedFrame.Position = UDim2.new(0.71, 0, 0.17, 0)
+SelectedFrame.BackgroundColor3 = Color3.fromRGB(15, 22, 50)
+SelectedFrame.BackgroundTransparency = 0.15
+SelectedFrame.BorderSizePixel = 0
+SelectedFrame.Parent = MainFrame
+local SelCorner = Instance.new("UICorner")
+SelCorner.CornerRadius = UDim.new(0, 10)
+SelCorner.Parent = SelectedFrame
+
+local SelTitle = Instance.new("TextLabel")
+SelTitle.Size = UDim2.new(1, 0, 0.08, 0)
+SelTitle.BackgroundTransparency = 1
+SelTitle.Text = "📦 YOUR OFFER (FAKE)"
+SelTitle.TextColor3 = Color3.fromRGB(130, 190, 255)
+SelTitle.TextScaled = true
+SelTitle.Font = Enum.Font.GothamBold
+SelTitle.Parent = SelectedFrame
+
+local SelectedList = Instance.new("ScrollingFrame")
+SelectedList.Name = "SelectedList"
+SelectedList.Size = UDim2.new(1, -6, 0.84, 0)
+SelectedList.Position = UDim2.new(0.03, 0, 0.1, 0)
+SelectedList.BackgroundTransparency = 1
+SelectedList.BorderSizePixel = 0
+SelectedList.ScrollBarThickness = 4
+SelectedList.CanvasSize = UDim2.new(0, 0, 0, 0)
+SelectedList.Parent = SelectedFrame
+local SelLayout = Instance.new("UIListLayout")
+SelLayout.SortOrder = Enum.SortOrder.LayoutOrder
+SelLayout.Padding = UDim.new(0, 4)
+SelLayout.Parent = SelectedList
+
+-- Buttons bottom
+local AcceptBtn = Instance.new("TextButton")
+AcceptBtn.Name = "AcceptBtn"
+AcceptBtn.Size = UDim2.new(0.12, 0, 0.05, 0)
+AcceptBtn.Position = UDim2.new(0.02, 0, 0.96, 0)
+AcceptBtn.BackgroundColor3 = Color3.fromRGB(0, 170, 70)
+AcceptBtn.Text = "✓ ACCEPT"
+AcceptBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+AcceptBtn.TextScaled = true
+AcceptBtn.Font = Enum.Font.GothamBold
+AcceptBtn.Parent = MainFrame
+local ACorner = Instance.new("UICorner")
+ACorner.CornerRadius = UDim.new(0, 8)
+ACorner.Parent = AcceptBtn
+
+local DeclineBtn = Instance.new("TextButton")
+DeclineBtn.Name = "DeclineBtn"
+DeclineBtn.Size = UDim2.new(0.12, 0, 0.05, 0)
+DeclineBtn.Position = UDim2.new(0.15, 0, 0.96, 0)
+DeclineBtn.BackgroundColor3 = Color3.fromRGB(180, 40, 40)
+DeclineBtn.Text = "✕ DECLINE"
+DeclineBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+DeclineBtn.TextScaled = true
+DeclineBtn.Font = Enum.Font.GothamBold
+DeclineBtn.Parent = MainFrame
+local DCorner = Instance.new("UICorner")
+DCorner.CornerRadius = UDim.new(0, 8)
+DCorner.Parent = DeclineBtn
+
+local ClearBtn = Instance.new("TextButton")
+ClearBtn.Name = "ClearBtn"
+ClearBtn.Size = UDim2.new(0.08, 0, 0.05, 0)
+ClearBtn.Position = UDim2.new(0.28, 0, 0.96, 0)
+ClearBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 120)
+ClearBtn.Text = "🗑 CLEAR"
+ClearBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+ClearBtn.TextScaled = true
+ClearBtn.Font = Enum.Font.Gotham
+ClearBtn.Parent = MainFrame
+local ClCorner = Instance.new("UICorner")
+ClCorner.CornerRadius = UDim.new(0, 8)
+ClCorner.Parent = ClearBtn
+
+-- Variables
+local selectedItems = {}
+local currentFilter = "All"
+local searchQuery = ""
+
+-- Remote Events (подставь свои названия)
+local Remotes = {
+    AddItem = ReplicatedStorage:FindFirstChild("TradeAddItem") or ReplicatedStorage:FindFirstChild("AddItem") or ReplicatedStorage:FindFirstChild("RequestAddItem"),
+    RemoveItem = ReplicatedStorage:FindFirstChild("TradeRemoveItem") or ReplicatedStorage:FindFirstChild("RemoveItem"),
+    Accept = ReplicatedStorage:FindFirstChild("TradeAccept") or ReplicatedStorage:FindFirstChild("Accept"),
+    Decline = ReplicatedStorage:FindFirstChild("TradeDecline") or ReplicatedStorage:FindFirstChild("Decline"),
+}
+
+-- Functions
+function GetFilteredItems()
+    local results = {}
+    for _, item in ipairs(Items) do
+        local match = false
+        if currentFilter == "All" then
+            match = true
+        elseif currentFilter == "Knife" and item.type == "Knife" then
+            match = true
+        elseif currentFilter == "Gun" and item.type == "Gun" then
+            match = true
+        elseif currentFilter == "Godly" and item.rarity == "Godly" then
+            match = true
+        elseif currentFilter == "Ancient" and item.rarity == "Ancient" then
+            match = true
+        end
+        if match then
+            if searchQuery ~= "" then
+                if string.find(string.lower(item.name), string.lower(searchQuery)) then
+                    table.insert(results, item)
+                end
+            else
+                table.insert(results, item)
+            end
+        end
+    end
+    return results
+end
+
+function ClearGrid()
+    for _, child in ipairs(ItemGrid:GetChildren()) do
+        if child:IsA("Frame") and child.Name == "ItemSlot" then
+            child:Destroy()
+        end
+    end
+end
+
+function UpdateGrid()
+    ClearGrid()
+    local items = GetFilteredItems()
+    for i, item in ipairs(items) do
+        local slot = Instance.new("Frame")
+        slot.Name = "ItemSlot"
+        slot.Size = UDim2.new(0, 110, 0, 130)
+        slot.BackgroundColor3 = Color3.fromRGB(25, 38, 80)
+        slot.BackgroundTransparency = 0.15
+        slot.BorderSizePixel = 0
+        slot.Parent = ItemGrid
+        local slotCorner = Instance.new("UICorner")
+        slotCorner.CornerRadius = UDim.new(0, 8)
+        slotCorner.Parent = slot
+
+        -- Rarity bar
+        local rarityColor = item.rarity == "Godly" and Color3.fromRGB(255, 200, 50) or Color3.fromRGB(200, 80, 255)
+        local rarityBar = Instance.new("Frame")
+        rarityBar.Size = UDim2.new(1, 0, 0, 4)
+        rarityBar.BackgroundColor3 = rarityColor
+        rarityBar.BorderSizePixel = 0
+        rarityBar.Parent = slot
+        local rbCorner = Instance.new("UICorner")
+        rbCorner.CornerRadius = UDim.new(0, 4)
+        rbCorner.Parent = rarityBar
+
+        local icon = Instance.new("ImageLabel")
+        icon.Size = UDim2.new(0.7, 0, 0.55, 0)
+        icon.Position = UDim2.new(0.15, 0, 0.08, 0)
+        icon.BackgroundTransparency = 1
+        icon.Image = item.image or "rbxassetid://196751515"
+        icon.Parent = slot
+
+        local nameLabel = Instance.new("TextLabel")
+        nameLabel.Size = UDim2.new(0.95, 0, 0.22, 0)
+        nameLabel.Position = UDim2.new(0.025, 0, 0.7, 0)
+        nameLabel.BackgroundTransparency = 1
+        nameLabel.Text = item.name
+        nameLabel.TextColor3 = Color3.fromRGB(210, 225, 255)
+        nameLabel.TextScaled = true
+        nameLabel.Font = Enum.Font.Gotham
+        nameLabel.Parent = slot
+
+        local rarityLabel = Instance.new("TextLabel")
+        rarityLabel.Size = UDim2.new(0.95, 0, 0.15, 0)
+        rarityLabel.Position = UDim2.new(0.025, 0, 0.85, 0)
+        rarityLabel.BackgroundTransparency = 1
+        rarityLabel.Text = item.rarity
+        rarityLabel.TextColor3 = rarityColor
+        rarityLabel.TextScaled = true
+        rarityLabel.Font = Enum.Font.GothamBold
+        rarityLabel.Parent = slot
+
+        local btn = Instance.new("TextButton")
+        btn.Size = UDim2.new(1, 0, 1, 0)
+        btn.BackgroundTransparency = 1
+        btn.Text = ""
+        btn.Parent = slot
+
+        btn.MouseButton1Click:Connect(function()
+            if #selectedItems >= 6 then return end
+            -- Проверка на дубликат
+            for _, s in ipairs(selectedItems) do
+                if s.name == item.name then return end
+            end
+            table.insert(selectedItems, item)
+            UpdateSelected()
+            if Remotes.AddItem then
+                Remotes.AddItem:FireServer(item.id)
+            end
+            -- Визуальный фидбек
+            slot.BackgroundColor3 = Color3.fromRGB(50, 100, 200)
+            task.wait(0.15)
+            slot.BackgroundColor3 = Color3.fromRGB(25, 38, 80)
+        end)
+
+        btn.MouseEnter:Connect(function()
+            TweenService:Create(slot, TweenInfo.new(0.15), {BackgroundTransparency = 0.05}):Play()
+        end)
+        btn.MouseLeave:Connect(function()
+            TweenService:Create(slot, TweenInfo.new(0.15), {BackgroundTransparency = 0.15}):Play()
+        end)
+    end
+    local count = #items
+    local rows = math.ceil(count / 5)
+    ItemGrid.CanvasSize = UDim2.new(0, 0, 0, math.max(rows * 145 + 20, 300))
+end
+
+function UpdateSelected()
+    for _, child in ipairs(SelectedList:GetChildren()) do
+        if child:IsA("Frame") and child.Name == "SelectedSlot" then
+            child:Destroy()
+        end
+    end
+    for i, item in ipairs(selectedItems) do
+        local slot = Instance.new("Frame")
+        slot.Name = "SelectedSlot"
+        slot.Size = UDim2.new(1, -6, 0, 40)
+        slot.BackgroundColor3 = Color3.fromRGB(30, 50, 120)
+        slot.BackgroundTransparency = 0.2
+        slot.BorderSizePixel = 0
+        slot.Parent = SelectedList
+        local sCorner = Instance.new("UICorner")
+        sCorner.CornerRadius = UDim.new(0, 6)
+        sCorner.Parent = slot
+
+        local rarityColor = item.rarity == "Godly" and Color3.fromRGB(255, 200, 50) or Color3.fromRGB(200, 80, 255)
+        local bar = Instance.new("Frame")
+        bar.Size = UDim2.new(0, 4, 1, 0)
+        bar.BackgroundColor3 = rarityColor
+        bar.BorderSizePixel = 0
+        bar.Parent = slot
+
+        local icon = Instance.new("ImageLabel")
+        icon.Size = UDim2.new(0, 28, 0, 28)
+        icon.Position = UDim2.new(0.05, 0, 0.1, 0)
+        icon.BackgroundTransparency = 1
+        icon.Image = item.image or "rbxassetid://196751515"
+        icon.Parent = slot
+
+        local name = Instance.new("TextLabel")
+        name.Size = UDim2.new(0.55, 0, 1, 0)
+        name.Position = UDim2.new(0.2, 0, 0, 0)
+        name.BackgroundTransparency = 1
+        name.Text = item.name
+        name.TextColor3 = Color3.fromRGB(210, 225, 255)
+        name.TextScaled = true
+        name.Font = Enum.Font.Gotham
+        name.TextXAlignment = Enum.TextXAlignment.Left
+        name.Parent = slot
+
+        local rarityT = Instance.new("TextLabel")
+        rarityT.Size = UDim2.new(0.2, 0, 1, 0)
+        rarityT.Position = UDim2.new(0.7, 0, 0, 0)
+        rarityT.BackgroundTransparency = 1
+        rarityT.Text = item.rarity
+        rarityT.TextColor3 = rarityColor
+        rarityT.TextScaled = true
+        rarityT.Font = Enum.Font.GothamBold
+        rarityT.TextXAlignment = Enum.TextXAlignment.Center
+        rarityT.Parent = slot
+
+        local removeBtn = Instance.new("TextButton")
+        removeBtn.Size = UDim2.new(0, 24, 0, 24)
+        removeBtn.Position = UDim2.new(0.92, 0, 0.15, 0)
+        removeBtn.BackgroundColor3 = Color3.fromRGB(180, 40, 40)
+        removeBtn.BackgroundTransparency = 0.2
+        removeBtn.Text = "✕"
+        removeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+        removeBtn.TextScaled = true
+        removeBtn.Font = Enum.Font.Gotham
+        removeBtn.Parent = slot
+        local rCorner = Instance.new("UICorner")
+        rCorner.CornerRadius = UDim.new(0, 4)
+        rCorner.Parent = removeBtn
+
+        removeBtn.MouseButton1Click:Connect(function()
+            table.remove(selectedItems, i)
+            UpdateSelected()
+            if Remotes.RemoveItem then
+                Remotes.RemoveItem:FireServer(item.id)
+            end
+        end)
+    end
+    SelectedList.CanvasSize = UDim2.new(0, 0, 0, #selectedItems * 45 + 20)
+end
+
+-- Filter button events
+for f, btn in pairs(FilterButtons) do
+    btn.MouseButton1Click:Connect(function()
+        currentFilter = f
+        for _, b in pairs(FilterButtons) do
+            b.BackgroundColor3 = Color3.fromRGB(30, 50, 120)
+        end
+        btn.BackgroundColor3 = Color3.fromRGB(50, 80, 200)
+        UpdateGrid()
+    end)
+end
+
+-- Search
+SearchBox:GetPropertyChangedSignal("Text"):Connect(function()
+    searchQuery = SearchBox.Text
+    UpdateGrid()
+end)
+
+-- Clear selected
+ClearBtn.MouseButton1Click:Connect(function()
+    for i = #selectedItems, 1, -1 do
+        if Remotes.RemoveItem then
+            Remotes.RemoveItem:FireServer(selectedItems[i].id)
+        end
+    end
+    selectedItems = {}
+    UpdateSelected()
+end)
+
+-- Accept
+AcceptBtn.MouseButton1Click:Connect(function()
+    if Remotes.Accept then
+        Remotes.Accept:FireServer()
+    end
+    AcceptBtn.BackgroundColor3 = Color3.fromRGB(0, 255, 100)
+    task.wait(0.3)
+    AcceptBtn.BackgroundColor3 = Color3.fromRGB(0, 170, 70)
+end)
+
+-- Decline
+DeclineBtn.MouseButton1Click:Connect(function()
+    if Remotes.Decline then
+        Remotes.Decline:FireServer()
+    end
+    ScreenGui.Enabled = false
+end)
+
+-- Close
+CloseBtn.MouseButton1Click:Connect(function()
+    ScreenGui.Enabled = false
+end)
+
+-- Drag
+local dragging = false
+local dragStart, startPos
+
+MainFrame.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = true
+        dragStart = input.Position
+        startPos = MainFrame.Position
+    end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+    if dragging and input.UserInputType == Enum.UserInputType.MouseMovement then
+        local delta = input.Position - dragStart
+        MainFrame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+    end
+end)
+
+UserInputService.InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then
+        dragging = false
+    end
+end)
+
+-- Mobile optimization
+if UserInputService.TouchEnabled then
+    MainFrame.Size = UDim2.new(0.97, 0, 0.95, 0)
+    MainFrame.Position = UDim2.new(0.015, 0, 0.025, 0)
+    for _, btn in pairs(FilterButtons) do
+        btn.Size = UDim2.new(0, 55, 1, 0)
+    end
+    ItemGrid.Size = UDim2.new(0.65, 0, 0.78, 0)
+    SelectedFrame.Size = UDim2.new(0.32, 0, 0.78, 0)
+    SelectedFrame.Position = UDim2.new(0.66, 0, 0.17, 0)
+    GridLayout.CellSize = UDim2.new(0, 95, 0, 115)
+end
+
+-- Init
+UpdateGrid()
+UpdateSelected()
+
+print("✅ FAKE TRADE GUI LOADED")
+print("📦 " .. #Items .. " items loaded (Godly/Ancient only)")
+print("🔪 Knives: " .. #(function() local c=0 for _,v in ipairs(Items) do if v.type=="Knife" then c=c+1 end end return c end)())
+print("🔫 Guns: " .. #(function() local c=0 for _,v in ipairs(Items) do if v.type=="Gun" then c=c+1 end end return c end)())
